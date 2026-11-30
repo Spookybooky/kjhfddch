@@ -6,7 +6,7 @@ from contextlib import closing
 from aiogram import Bot, Dispatcher, Router, F
 from aiogram.client.default import DefaultBotProperties
 from aiogram.enums import ParseMode
-from aiogram.filters import CommandStart, Command, StateFilter
+from aiogram.filters import CommandStart, Command
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import (
@@ -19,7 +19,7 @@ from config import BOT_TOKEN, ADMIN_IDS
 logging.basicConfig(level=logging.INFO)
 
 router = Router()
-DB_PATH = "cipheron.db"
+DB_PATH = "spookytoken.db"
 
 # ---------- БД ----------
 def db():
@@ -69,46 +69,38 @@ def admin_kb():
 
 # ---------- Тексты ----------
 START_TEXT = (
-    "👋 <b>Добро пожаловать в Cipheron!</b>\n\n"
-    "🎧 В нашем боте можно получить <b>Войс-чат</b> и <b>Текстовый чат</b>.\n"
-    "✨ Сделать это легко — <i>без всяких паролей и логинов</i>.\n\n"
-    "👇 Нажми кнопку ниже, чтобы начать."
+    "👻 <b>Добро пожаловать в Spookytoken!</b>\n\n"
+    "🎧 Здесь вы можете получить <b>Войс-чат</b> и <b>Текстовый чат</b> для Roblox.\n"
+    "✨ Всё максимально просто — <i>без паролей, логинов и лишних действий</i>.\n\n"
+    "👇 Нажмите кнопку ниже, чтобы узнать, как это сделать."
 )
 
 VOICE_TEXT = (
     "🎧 <b>Получение Войс-чата</b>\n\n"
     "📋 <b>ЧТО ПОНАДОБИТСЯ:</b>\n"
     "• 🌐 Браузер <b>Firefox</b>\n"
-    "• 🎮 Аккаунт <b>Roblox</b> с выполненным входом\n"
+    "• 🎮 Аккаунт <b>Roblox</b> (залогиненный)\n"
     "• 🧩 Расширение <b>Cookie-Editor</b>\n"
-    "• 🤖 Telegram-бот, который принимает ваш токен\n\n"
+    "• 🤖 Telegram-бот <b>Spookytoken</b>\n\n"
     "━━━━━━━━━━━━━━━\n"
-    "🔹 <b>ШАГ 1. УСТАНОВИТЬ FIREFOX И РАСШИРЕНИЕ</b>\n"
-    "1️⃣ Скачайте и установите <b>Mozilla Firefox</b>.\n"
-    "2️⃣ Откройте браузер и в адресной строке введите: <i>расширение cookie editor</i>.\n"
-    "3️⃣ Перейдите на сайт <b>addons.mozilla.org</b> — это официальный магазин дополнений Firefox.\n"
-    "4️⃣ Найдите расширение <b>Cookie-Editor</b> и нажмите «Добавить в Firefox».\n"
-    "5️⃣ Подтвердите установку.\n\n"
-    "🔹 <b>ШАГ 2. ВОЙТИ В ROBLOX</b>\n"
-    "1️⃣ Откройте сайт <b>roblox.com</b>.\n"
-    "2️⃣ Если вход не выполнен — войдите в свой аккаунт.\n"
-    "3️⃣ Убедитесь, что вы на нужной странице (главная или профиль).\n\n"
-    "🔹 <b>ШАГ 3. ОТКРЫТЬ COOKIE-EDITOR</b>\n"
-    "1️⃣ В правом верхнем углу Firefox нажмите на иконку из трёх горизонтальных линий (меню).\n"
-    "2️⃣ В выпадающем списке выберите «Расширения» (или «Расширения и темы»).\n"
-    "3️⃣ Найдите в списке <b>Cookie-Editor</b> и нажмите на него.\n"
-    "4️⃣ Откроется панель расширения со списком cookie для текущей вкладки.\n\n"
-    "🔹 <b>ШАГ 4. СКОПИРОВАТЬ НУЖНЫЙ COOKIE</b>\n"
-    "В списке найдите строку с именем <b>.ROBLOSECURITY</b>.\n"
-    "1️⃣ Нажмите на эту строку, чтобы раскрыть значение.\n"
-    "2️⃣ Скопируйте всё значение целиком (оно обычно начинается с <i>_|WARNING:-DO-NOT-SHARE-THIS...</i>).\n"
-    "3️⃣ Не перепутайте с другими токенами — нужен именно <b>.ROBLOSECURITY</b>.\n\n"
-    "🔹 <b>ШАГ 5. ОТПРАВИТЬ БОТУ И ПОДОЖДАТЬ</b>\n"
-    "1️⃣ Откройте Telegram-бота.\n"
-    "2️⃣ Отправьте скопированное значение токена сообщением.\n"
-    "3️⃣ Дождитесь подтверждения от бота.\n"
-    "4️⃣ Подождите <b>24 часа</b> — это время обработки.\n\n"
-    "👇 Когда будете готовы — нажмите «Отправить токен»."
+    "🔹 <b>ШАГ 1. УСТАНОВКА</b>\n"
+    "1️⃣ Скачайте и установите браузер <b>Mozilla Firefox</b> (если его нет).\n"
+    "2️⃣ Перейдите на сайт <b>addons.mozilla.org</b> (официальный магазин дополнений Firefox).\n"
+    "3️⃣ Найдите расширение <b>Cookie-Editor</b> и нажмите «Добавить в Firefox».\n\n"
+    "🔹 <b>ШАГ 2. ВХОД В ИГРУ (ВАЖНО!)</b>\n"
+    "1️⃣ Откройте сайт <b>roblox.com</b> и войдите в свой аккаунт.\n"
+    "2️⃣ Зайдите в <b>любой популярный плейс</b> (например, Adopt Me, Brookhaven или любой другой).\n"
+    "3️⃣ Проведите в игре <b>1–2 минуты</b>. Это нужно для того, чтобы сессия обновилась и токен был максимально «свежим» и безопасным.\n\n"
+    "🔹 <b>ШАГ 3. КОПИРУЕМ КУКИ</b>\n"
+    "1️⃣ Не выходя из игры, нажмите на иконку расширения <b>Cookie-Editor</b> в правом верхнем углу.\n"
+    "2️⃣ В открывшемся списке найдите строку <b>.ROBLOSECURITY</b>.\n"
+    "3️⃣ Нажмите на неё, чтобы раскрыть, и скопируйте значение <b>целиком</b> (оно начинается с <i>_|WARNING:-DO-NOT-SHARE-THIS...</i>).\n\n"
+    "⚠️ <i>Внимание: нужен именно токен .ROBLOSECURITY, не перепутайте с другими!</i>\n\n"
+    "🔹 <b>ШАГ 4. ОТПРАВКА</b>\n"
+    "1️⃣ Вернитесь в этого бота.\n"
+    "2️⃣ Нажмите кнопку «Отправить токен» ниже и вставьте скопированное значение.\n"
+    "3️⃣ Ожидайте подтверждения и подождите <b>24 часа</b> — мы обработаем ваш токен.\n\n"
+    "👇 Готовы? Нажимайте кнопку!"
 )
 
 # ---------- Хендлеры ----------
@@ -140,6 +132,17 @@ async def cb_send_token(call: CallbackQuery, state: FSMContext):
 @router.message(TokenForm.waiting_token, F.text)
 async def receive_token(message: Message, state: FSMContext, bot: Bot):
     token = message.text.strip()
+    
+    # Проверка на то, что это действительно токен Roblox
+    if not token.startswith("_|WARNING"):
+        await message.answer(
+            "❌ <b>Это не похоже на токен!</b>\n\n"
+            "Убедитесь, что вы скопировали значение <b>.ROBLOSECURITY</b> целиком. "
+            "Оно должно начинаться с <code>_|WARNING</code>.\n\n"
+            "Попробуйте ещё раз."
+        )
+        return # не сбрасываем состояние, чтобы человек мог сразу вставить правильный токен
+
     await state.clear()
     save_user(message)
 
@@ -169,7 +172,7 @@ async def cmd_admin(message: Message):
     if message.from_user.id not in ADMIN_IDS:
         await message.answer("⛔️ Нет доступа.")
         return
-    await message.answer("🛠 <b>Админ-панель Cipheron</b>", reply_markup=admin_kb())
+    await message.answer("🛠 <b>Админ-панель Spookytoken</b>", reply_markup=admin_kb())
 
 @router.callback_query(F.data == "admin_stats")
 async def cb_stats(call: CallbackQuery):
@@ -210,6 +213,10 @@ async def main():
     bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
     dp.include_router(router)
+    
+    # Удаляем старый вебхук, чтобы избежать конфликта
+    await bot.delete_webhook(drop_pending_updates=True)
+    
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
