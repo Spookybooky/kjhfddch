@@ -22,7 +22,7 @@ logging.basicConfig(level=logging.INFO)
 router = Router()
 
 # ⚠️ Если используешь Railway Volume, поменяй на "/app/data/spookytoken.db"
-DB_PATH = "spookytoken.db"
+DB_PATH = "/app/data/spookytoken.db"
 
 # ---------- БД ----------
 def db():
@@ -159,7 +159,6 @@ async def cb_send_token(call: CallbackQuery, state: FSMContext):
     await state.set_state(TokenForm.waiting_token)
     await call.message.answer(
         "📤 Отправьте значение <b>.ROBLOSECURITY</b> одним сообщением.\n"
-        "⚠️ Никому, кроме этого бота, токен не отправляйте."
     )
     await call.answer()
 
